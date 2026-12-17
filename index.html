@@ -489,10 +489,23 @@ function nextQuiz(){
 }
 async function saveQuizScore(){
  const msg=document.getElementById("saveMessage");
- if(!student||!currentRowId){msg.textContent="Rekod pendaftaran tidak ditemui.";return}
+ if(!student||!currentRowId){
+   msg.textContent="Rekod pendaftaran tidak ditemui.";
+   return;
+ }
  msg.textContent="Sedang menyimpan markah...";
- try{await jsonpRequest({action:"score",id:currentRowId,score:quizScore+"/"+questions.length});msg.textContent="Markah berjaya disimpan."; }
- catch(e){msg.textContent=e.message}
+ try{
+   const finalScore=Math.round((quizScore/questions.length)*100);
+   await jsonpRequest({
+     action:"score",
+     id:currentRowId,
+     score:finalScore
+   });
+   msg.textContent="Markah berjaya disimpan.";
+ }
+ catch(e){
+   msg.textContent=e.message;
+ }
 }
 function retryQuiz(){quizIndex=0;quizScore=0;renderQuiz()}
 
