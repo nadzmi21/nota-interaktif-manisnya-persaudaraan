@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manisnya Persaudaraan | Pendidikan Islam Tingkatan 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#176b55;--dark:#104638;--mint:#e9f5ef;
+  --gold:#d9a441;--cream:#fbf8ef;--ink:#26352f;
+  --muted:#687970;--white:#fff;--red:#b84b43;
+  --shadow:0 12px 35px rgba(25,75,58,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.container{width:min(1120px,92%);margin:auto}
+.topbar{background:var(--dark);color:white;padding:11px 0;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:rgba(255,255,255,.96);position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #183e3010}
+.navwrap{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0}
+.brand{font-weight:800;color:var(--green);font-size:18px}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+nav button{border:0;background:transparent;padding:8px 10px;border-radius:9px;color:#52635b;font-size:12px;font-weight:700}
+nav button:hover,nav button.active{background:var(--mint);color:var(--green)}
+.hero{padding:70px 0 55px;background:linear-gradient(130deg,#e8f3e9,#fbf6e9 65%,#f5ead2);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.08;margin:15px 0;color:var(--dark)}
+.hero p{color:#53665c;max-width:650px}
+.hero-art{background:#fff9;border:1px solid #fff;border-radius:35px;padding:30px;text-align:center;box-shadow:var(--shadow)}
+.hero-art .symbol{font-size:100px;line-height:1.3}
+.hero-art p{margin:5px auto}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.pill{background:#fff;border:1px solid #dce9df;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--green)}
+.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--green);color:#fff}
+.secondary{background:var(--mint);color:var(--green)}
+.gold{background:var(--gold);color:#302817}
+.outline{background:white;border:1px solid #d7e2d9;color:var(--green)}
+section{padding:48px 0;scroll-margin-top:85px}
+.section-head{text-align:center;margin:0 auto 28px;max-width:720px}
+.section-head h2{color:var(--dark);font-size:clamp(25px,4vw,36px);margin:5px 0}
+.section-head p{color:var(--muted)}
+.card{background:white;border:1px solid #e6ece5;border-radius:20px;padding:23px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.rule{border-left:4px solid var(--gold);padding:12px 16px;background:#fff9eb;border-radius:0 12px 12px 0}
+.arabic{font-family:"Amiri",serif;direction:rtl;text-align:center;font-size:clamp(27px,4vw,39px);line-height:2.1;color:var(--dark);padding:20px 10px}
+.arabic-small{font-family:"Amiri",serif;direction:rtl;text-align:right;font-size:25px;line-height:2}
+.verse{background:#f1f7f1;border:1px solid #dceadd;border-radius:18px;padding:18px}
+.verse-label{font-size:12px;color:var(--green);font-weight:800}
+.translation{display:grid;grid-template-columns:55px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #edf0e9;align-items:center}
+.translation:last-child{border:0}
+.num{background:var(--mint);color:var(--green);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+.timeline{border-left:3px solid #d5e6d9;margin:20px 0 10px 12px;padding-left:24px}
+.event{position:relative;padding:0 0 24px}
+.event:before{content:"";position:absolute;left:-33px;top:7px;width:14px;height:14px;background:var(--gold);border:3px solid white;border-radius:50%;box-shadow:0 0 0 2px #d5e6d9}
+.method{cursor:pointer;transition:.2s}
+.method:hover{transform:translateY(-4px)}
+.method .emoji{font-size:36px}
+.method-detail{margin-top:12px;padding:12px;background:var(--mint);border-radius:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{padding:18px;border-radius:16px;background:#f4f8f3}
+.step h3{color:var(--green);margin:0 0 8px}
+.lesson{display:flex;gap:13px;align-items:flex-start;margin:14px 0}
+.lesson b{background:#fff1d4;color:#815b17;min-width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.activity-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.activity-tabs button{border:1px solid #dce6dd;background:#fff;color:var(--green);padding:10px 14px;border-radius:10px;font-weight:700}
+.activity-tabs button.active{background:var(--green);color:#fff}
+.question{font-size:19px;font-weight:800;margin:18px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{background:white;border:1.5px solid #dce6dd;border-radius:12px;padding:13px;text-align:left;font-weight:600}
+.option:hover{border-color:var(--green);background:#f4faf5}
+.option:disabled{cursor:default}
+.option.correct{border-color:#32946a;background:#e5f5eb;color:#17633f}
+.option.wrong{border-color:#c65a52;background:#fff0ee;color:#9b3029}
+.feedback{padding:13px;border-radius:12px;margin:15px 0;font-size:14px}
+.feedback.good{background:#e5f5eb;color:#17633f}
+.feedback.bad{background:#fff0ee;color:#9b3029}
+.progress{height:8px;background:#e8eee8;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--gold);width:0;transition:.3s}
+.field{display:grid;gap:6px;margin:13px 0}
+.field label{font-size:13px;font-weight:800}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d7e2d9;border-radius:11px;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b5518}
+.studentbar{background:var(--mint);padding:12px 15px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;background:linear-gradient(140deg,#e9f5ef,#fff6df);border-radius:17px;padding:24px;cursor:pointer}
+.flashcard .front{font-size:23px;font-weight:800;color:var(--dark)}
+footer{background:var(--dark);color:#e8f1eb;padding:30px 0;text-align:center}
+footer p{font-size:12px;color:#c4d6cb}
+#registerArea{padding:45px 0;background:#f4f8f2}
+.register-card{max-width:520px;margin:auto}
+.notice{padding:12px 14px;background:#fff5dc;border-radius:12px;color:#77591e;font-size:13px;margin:12px 0}
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:1fr}.hero-art{max-width:450px;margin:auto}
+ nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+ nav button{white-space:nowrap}
+ .grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .grid2,.grid3,.steps{grid-template-columns:1fr}
+ .options{grid-template-columns:1fr}
+ .navwrap{align-items:flex-start;flex-direction:column}
+ .hero{padding:45px 0}
+ section{padding:35px 0}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">
+ <div class="container"><span>✦ PENDIDIKAN ISLAM • TINGKATAN 2</span><span>Belajar, memahami dan mengamalkan</span></div>
+</div>
+
+<header>
+ <div class="container navwrap">
+  <div class="brand">MANISNYA <span>PERSAUDARAAN</span></div>
+  <nav id="mainNav">
+   <button class="active" data-target="utama">UTAMA</button>
+   <button data-target="bacaan">BACAAN AYAT</button>
+   <button data-target="terjemahan">TERJEMAHAN</button>
+   <button data-target="asbab">ASBAB NUZUL</button>
+   <button data-target="maksud">MAKSUD</button>
+   <button data-target="cara">CARA MEMUPUK</button>
+   <button data-target="hukum">HUKUM</button>
+   <button data-target="pengajaran">PENGAJARAN</button>
+   <button data-target="aktiviti">AKTIVITI</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="utama">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">LAMAN PEMBELAJARAN INTERAKTIF</div>
+   <h1>Manisnya<br>Persaudaraan</h1>
+   <p>Hayati kepentingan perpaduan dan persaudaraan dalam Islam melalui Surah Ali ‘Imran ayat 103. Belajar memahami, menghargai dan mengamalkannya dalam kehidupan seharian.</p>
+   <div class="pills"><span class="pill">Pendidikan Islam</span><span class="pill">Tingkatan 2</span><span class="pill">Bidang Al-Quran</span></div>
+   <button class="btn primary" onclick="document.getElementById('registerArea').scrollIntoView({behavior:'smooth'})">MULA PEMBELAJARAN ↗</button>
+  </div>
+  <div class="hero-art">
+   <div class="symbol">🤝🌿</div>
+   <h3 style="color:var(--green)">Bersatu hati, eratkan ukhuwah</h3>
+   <p>Perpaduan membawa keharmonian.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-head"><span class="tag">PANDUAN PEMBELAJARAN</span><h2>Apa yang akan dipelajari?</h2></div>
+  <div class="card">
+   <b>Standard Kandungan</b>
+   <p>Membaca ayat 103 Surah Ali ‘Imran dengan betul, lancar serta bertajwid dan merumus kefahaman ayat serta mengamalkannya secara beradab dan istiqamah.</p>
+   <b>Objektif Pembelajaran</b>
+   <ol>
+    <li>Membaca Surah Ali ‘Imran ayat 103 dengan betul, lancar serta bertajwid.</li>
+    <li>Membaca terjemahan ayat dengan betul.</li>
+    <li>Menyatakan sekurang-kurangnya satu sebab penurunan ayat.</li>
+    <li>Menjelaskan maksud berpegang teguh dengan tali Allah.</li>
+    <li>Menyenaraikan sekurang-kurangnya tiga cara memupuk perpaduan.</li>
+    <li>Menjelaskan hukum perpaduan dalam Islam.</li>
+    <li>Menghuraikan sekurang-kurangnya tiga pengajaran dan mengaitkannya dengan kehidupan.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section id="registerArea">
+ <div class="container">
+  <div class="section-head"><span class="tag">SEBELUM BELAJAR</span><h2>Pendaftaran Murid</h2><p>Daftar nama dan kelas sebelum meneruskan pembelajaran.</p></div>
+  <div class="card register-card">
+   <div id="registerForm">
+    <div class="field"><label for="studentName">Nama penuh murid</label><input id="studentName" type="text" maxlength="80" placeholder="Masukkan nama penuh"></div>
+    <div class="field"><label for="studentClass">Kelas</label>
+     <select id="studentClass"><option value="">Pilih kelas</option><option>2 Bestari</option><option>2 Amanah</option><option>2 Cekal</option></select>
+    </div>
+    <div class="notice">Maklumat pendaftaran akan direkodkan ke Google Sheets selepas sambungan sistem disediakan.</div>
+    <button class="btn primary" id="registerBtn" style="width:100%" onclick="registerStudent()">DAFTAR & MULA BELAJAR</button>
+    <div id="registerMessage" class="small" role="status"></div>
+   </div>
+   <div id="registeredBox" class="hidden">
+    <h3 style="color:var(--green)">Alhamdulillah, pendaftaran berjaya!</h3>
+    <p>Selamat datang, <b id="welcomeName"></b>.</p>
+    <div class="studentbar"><span id="studentIdentity"></span><button class="btn outline" onclick="changeStudent()">TUKAR MAKLUMAT</button></div>
+    <p class="small muted">Anda kini boleh meneruskan pembelajaran.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div id="learningContent" class="hidden">
+ <div class="container" style="padding-top:25px">
+  <div class="studentbar"><span>👤 <b id="studentDisplay"></b></span><span class="small">Sesi pembelajaran aktif</span></div>
+ </div>
+
+<section id="bacaan">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.1</span><h2>Bacaan Surah Ali ‘Imran Ayat 103</h2><p>Baca ayat dengan betul, lancar serta bertajwid.</p></div>
+  <div class="verse">
+   <div class="verse-label">SURAH ALI ‘IMRAN • AYAT 103</div>
+   <div class="arabic" lang="ar" dir="rtl">
+    وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا ۚ وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ إِذْ كُنْتُمْ أَعْدَاءً فَأَلَّفَ بَيْنَ قُلُوبِكُمْ فَأَصْبَحْتُمْ بِنِعْمَتِهِ إِخْوَانًا وَكُنْتُمْ عَلَىٰ شَفَا حُفْرَةٍ مِنَ النَّارِ فَأَنْقَذَكُمْ مِنْهَا ۗ كَذَٰلِكَ يُبَيِّنُ اللَّهُ لَكُمْ آيَاتِهِ لَعَلَّكُمْ تَهْتَدُونَ
+   </div>
+   <p class="small muted" style="text-align:center">Surah Ali ‘Imran, ayat 103</p>
+  </div>
+  <div class="rule" style="margin-top:18px">Baca ayat di atas dengan teliti. Murid boleh mengulang bacaan secara kendiri.</div>
+ </div>
+</section>
+
+<section id="terjemahan">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.2</span><h2>Terjemahan Ayat</h2><p>Tekan kad untuk melihat maksud setiap potongan ayat.</p></div>
+  <div class="card" id="translationList"></div>
+ </div>
+</section>
+
+<section id="asbab">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.3</span><h2>Asbab Nuzul</h2><p>Bagaimana ayat ini mengingatkan umat Islam tentang persaudaraan?</p></div>
+  <div class="card">
+   <div class="timeline">
+    <div class="event"><b>1. Zaman jahiliah</b><p class="muted">Suku kaum Aus dan Khazraj bermusuhan.</p></div>
+    <div class="event"><b>2. Kedatangan Islam</b><p class="muted">Agama Islam membawa perubahan kepada hubungan kedua-dua kaum.</p></div>
+    <div class="event"><b>3. Disatukan oleh Rasulullah SAW</b><p class="muted">Rasulullah SAW berjaya menyatukan mereka.</p></div>
+    <div class="event"><b>4. Cubaan menghidupkan permusuhan</b><p class="muted">Terdapat pihak yang cuba mengapi-apikan semula permusuhan antara kedua-dua kaum.</p></div>
+    <div class="event"><b>5. Peringatan tentang perpaduan</b><p class="muted">Rasulullah SAW mengingatkan mereka tentang kepentingan persaudaraan dan perpaduan sebagaimana dalam Surah Ali ‘Imran ayat 103.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="maksud">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.4</span><h2>Maksud Perpaduan dalam Islam</h2></div>
+  <div class="card">
+   <h3 style="color:var(--green)">Berpegang teguh dengan tali Allah</h3>
+   <p>Menurut Ibn Mas‘ud, perpaduan dalam Islam merujuk kepada kesatuan umat Islam yang berpegang teguh kepada ajaran Islam.</p>
+   <div class="rule"><b>Dalil 1: Surah al-Baqarah, ayat 208</b>
+    <div class="arabic-small" lang="ar" dir="rtl">يَا أَيُّهَا الَّذِينَ آمَنُوا ادْخُلُوا فِي السِّلْمِ كَافَّةً وَلَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ ۚ إِنَّهُ لَكُمْ عَدُوٌّ مُبِينٌ</div>
+    <p><b>Maksud:</b> Wahai orang-orang yang beriman! Masuklah kamu ke dalam Islam secara keseluruhannya (dengan mematuhi segala hukum-hukumnya) dan janganlah kamu menurut jejak langkah syaitan. Sesungguhnya syaitan itu musuh bagi kamu yang terang nyata.</p>
+   </div>
+   <div class="rule" style="margin-top:18px"><b>Dalil 2: Hadis Rasulullah SAW</b>
+    <p class="arabic-small" lang="ar" dir="rtl">مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ، وَتَرَاحُمِهِمْ، وَتَعَاطُفِهِمْ مَثَلُ الْجَسَدِ، إِذَا اشْتَكَى مِنْهُ عُضْوٌ تَدَاعَى لَهُ سَائِرُ الْجَسَدِ بِالسَّهَرِ وَالْحُمَّى</p>
+    <p class="small muted">(Riwayat Muslim)</p>
+    <p><b>Maksud:</b> Perumpamaan orang-orang yang beriman dalam kasih sayang, belas kasihan dan simpati sesama mereka adalah seperti satu tubuh. Apabila salah satu anggota tubuh mengadu sakit, seluruh anggota tubuh yang lain turut merasai kesakitan tersebut sehingga menyebabkan tidak tidur dan demam.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="cara">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.5</span><h2>Cara Memupuk Perpaduan</h2><p>Perpaduan boleh dipupuk melalui hati, lisan dan perbuatan.</p></div>
+  <div class="grid3">
+   <div class="card method" onclick="toggleDetail('hatiDetail')"><div class="emoji">💚</div><h3>HATI</h3><p>Ikhlas dan bersangka baik.</p><div id="hatiDetail" class="method-detail hidden"><b>Ikhlas:</b> Tidak ada sesuatu kepentingan melainkan mengharapkan keredaan Allah dan Rasul.<br><br><b>Bersangka baik:</b> Menjangka kebaikan orang lain dan tidak bersangka buruk terhadap mereka.</div></div>
+   <div class="card method" onclick="toggleDetail('lisanDetail')"><div class="emoji">💬</div><h3>LISAN</h3><p>Ucapkan salam dan bertegur sapa.</p><div id="lisanDetail" class="method-detail hidden"><b>Ucapkan salam:</b> Sentiasa mengucapkan salam apabila bertemu sesama Muslim.<br><br><b>Bertegur sapa:</b> Bertanya khabar dan bertegur sapa apabila berjumpa.</div></div>
+   <div class="card method" onclick="toggleDetail('perbuatanDetail')"><div class="emoji">🤲</div><h3>PERBUATAN</h3><p>Membantu dan solat berjemaah.</p><div id="perbuatanDetail" class="method-detail hidden"><b>Membantu:</b> Membantu mereka yang memerlukan supaya dapat meringankan beban.<br><br><b>Solat berjemaah:</b> Salah satu cara memupuk perpaduan dalam kalangan umat Islam.</div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <b>Dalil: Surah al-Hujurat, ayat 10</b>
+   <div class="arabic-small" lang="ar" dir="rtl">إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ</div>
+   <p><b>Maksud:</b> Sesungguhnya orang-orang yang beriman itu bersaudara. Oleh itu, damaikanlah antara kedua-dua saudara kamu dan bertakwalah kepada Allah supaya kamu beroleh rahmat.</p>
+  </div>
+ </div>
+</section>
+
+<section id="hukum">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.6</span><h2>Hukum Perpaduan dalam Islam</h2><p>Kepentingan dan tanggungjawab perpaduan pada tiga peringkat.</p></div>
+  <div class="notice">Bahan pembelajaran menghuraikan kepentingan dan tanggungjawab perpaduan pada peringkat berikut. Tiada perincian hukum fiqh tambahan direka.</div>
+  <div class="steps">
+   <div class="step"><h3>👤 Individu</h3><ul><li>Memupuk rasa persaudaraan untuk mengeratkan silaturahim sesama saudara Muslim.</li><li>Membentuk jiwa yang mengutamakan perpaduan dan hubungan baik sesama Muslim.</li></ul></div>
+   <div class="step"><h3>🏠 Keluarga</h3><ul><li>Memupuk kasih sayang dan hubungan kekeluargaan.</li><li>Membentuk hubungan yang baik antara ahli keluarga.</li><li>Mengeratkan silaturahim dan mengelakkan perselisihan dalam keluarga.</li></ul></div>
+   <div class="step"><h3>🌏 Masyarakat dan Negara</h3><ul><li>Memupuk kerjasama tanpa mengira kaum dan latar belakang.</li><li>Saling membantu dan bekerjasama dalam masyarakat.</li><li>Mewujudkan keamanan dan keharmonian negara melalui perpaduan.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="pengajaran">
+ <div class="container">
+  <div class="section-head"><span class="tag">SP 1.14.7</span><h2>Pengajaran Ayat 103</h2><p>Amalkan nilai persaudaraan dalam kehidupan seharian.</p></div>
+  <div class="card">
+   <div class="lesson"><b>1</b><div>Kita hendaklah mengutamakan perpaduan dan semangat persaudaraan supaya umat Islam hidup aman dan harmoni.</div></div>
+   <div class="lesson"><b>2</b><div>Kita hendaklah mengamalkan ajaran Islam dan menjauhi perkara yang boleh menyebabkan perpecahan.</div></div>
+   <div class="lesson"><b>3</b><div>Kita hendaklah mengamalkan persaudaraan Islam dengan saling mengasihi dan membantu antara satu sama lain.</div></div>
+   <div class="lesson"><b>4</b><div>Kita hendaklah memperkukuh persaudaraan dalam Islam dengan mengamalkan nilai-nilai murni.</div></div>
+   <div class="lesson"><b>5</b><div>Kita hendaklah berdoa agar kekal dalam Islam serta memperoleh hidayah daripada Allah SWT.</div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <h3 style="color:var(--green)">Refleksi diri</h3>
+   <p>Antara amalan yang boleh dilakukan ialah saling membantu, mengelakkan pergaduhan, menghormati rakan, bersangka baik dan mengutamakan perpaduan.</p>
+   <div class="field"><label for="reflection">Apakah satu amalan yang akan kamu lakukan untuk mengeratkan persaudaraan?</label><textarea id="reflection" rows="3" placeholder="Tulis jawapan kamu di sini..."></textarea></div>
+  </div>
+ </div>
+</section>
+
+<section id="aktiviti">
+ <div class="container">
+  <div class="section-head"><span class="tag">UJI KEFAHAMAN</span><h2>Aktiviti Interaktif</h2><p>Jawab aktiviti berikut untuk menguji kefahaman kamu.</p></div>
+  <div class="activity-tabs">
+   <button class="active" onclick="showActivity('quiz',this)">1. Kuiz Objektif</button>
+   <button onclick="showActivity('matching',this)">2. Padanan</button>
+   <button onclick="showActivity('tf',this)">3. Betul atau Salah</button>
+   <button onclick="showActivity('kbat',this)">4. Soalan KBAT</button>
+   <button onclick="showActivity('flash',this)">Kad Imbas</button>
+  </div>
+
+  <div class="card activity" id="quiz">
+   <h3>Kuiz Objektif</h3><div class="progress"><div id="quizProgress"></div></div>
+   <p class="small muted" id="quizCount"></p>
+   <div id="quizArea"></div>
+  </div>
+
+  <div class="card activity hidden" id="matching">
+   <h3>Aktiviti Padanan</h3><p class="muted">Pilih padanan yang betul bagi setiap istilah.</p>
+   <div id="matchingArea"></div>
+   <button class="btn primary" onclick="checkMatching()">SEMAK JAWAPAN</button>
+   <div id="matchingResult"></div>
+   <button class="btn secondary hidden" id="matchingRetry" onclick="buildMatching()">CUBA LAGI</button>
+  </div>
+
+  <div class="card activity hidden" id="tf">
+   <h3>Betul atau Salah</h3><div id="tfArea"></div>
+   <div id="tfResult"></div>
+   <button class="btn secondary hidden" id="tfRetry" onclick="buildTF()">CUBA LAGI</button>
+  </div>
+
+  <div class="card activity hidden" id="kbat">
+   <h3>Soalan KBAT / Situasi</h3>
+   <div class="rule"><b>Situasi:</b> Seorang murid melihat dua orang rakannya sedang bergaduh kerana salah faham. Apakah tindakan yang sepatutnya dilakukan berdasarkan ajaran Islam tentang persaudaraan?</div>
+   <div class="field"><label for="kbatAnswer">Jawapan kamu</label><textarea id="kbatAnswer" rows="5" placeholder="Tulis cadangan tindakan kamu..."></textarea></div>
+   <button class="btn primary" onclick="showKbatAnswer()">HANTAR JAWAPAN</button>
+   <div id="kbatFeedback"></div>
+  </div>
+
+  <div class="card activity hidden" id="flash">
+   <h3>Kad Imbas</h3><p class="muted">Tekan kad untuk melihat jawapan.</p>
+   <div class="flashcard" onclick="flipFlash()"><div><div class="front" id="flashFront"></div><p id="flashBack" class="hidden"></p><span class="small muted">TEKAN UNTUK TERBALIKKAN KAD</span></div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:15px"><button class="btn outline" onclick="moveFlash(-1)">← Sebelum</button><span id="flashCount" class="small muted"></span><button class="btn outline" onclick="moveFlash(1)">Seterusnya →</button></div>
+  </div>
+ </div>
+</section>
+</div>
+</main>
+
+<footer>
+ <div class="container"><b>MANISNYA PERSAUDARAAN</b><p>Pendidikan Islam • Tingkatan 2 • Bidang Al-Quran</p><p>Belajar dengan ilmu, eratkan persaudaraan dengan amalan.</p></div>
+</footer>
+
+<script>
+// MASUKKAN URL GOOGLE APPS SCRIPT DI SINI SELEPAS CODE.GS SIAP
+const SCRIPT_URL = "MASUKKAN_URL_WEB_APP_DI_SINI";
+
+let student = null;
+let currentRowId = "";
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let tfIndex = 0;
+let tfScore = 0;
+let flashIndex = 0;
+
+const translations = [
+ ["وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا","Dan berpegang teguhlah kamu sekalian dengan tali Allah (agama Islam)."],
+ ["وَلَا تَفَرَّقُوا","Dan janganlah kamu bercerai-berai."],
+ ["وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ","Dan kenanglah nikmat Allah kepada kamu."],
+ ["إِذْ كُنْتُمْ أَعْدَاءً","Ketika kamu bermusuhan (semasa jahiliah dahulu)."],
+ ["فَأَلَّفَ بَيْنَ قُلُوبِكُمْ","Lalu Allah menyatukan hati kamu."],
+ ["فَأَصْبَحْتُمْ بِنِعْمَتِهِ إِخْوَانًا","Maka dengan nikmat Allah, kamu menjadi saudara (dalam Islam)."],
+ ["وَكُنْتُمْ عَلَىٰ شَفَا حُفْرَةٍ مِنَ النَّارِ","Dan kamu dahulu berada di tepi jurang neraka (disebabkan kekufuran dan semasa jahiliah)."],
+ ["فَأَنْقَذَكُمْ مِنْهَا","Lalu Allah menyelamatkan kamu daripadanya (dengan nikmat Islam)."],
+ ["كَذَٰلِكَ يُبَيِّنُ اللَّهُ لَكُمْ آيَاتِهِ","Demikianlah Allah menjelaskan kepada kamu ayat-ayat keterangan-Nya."],
+ ["لَعَلَّكُمْ تَهْتَدُونَ","Supaya kamu mendapat petunjuk."]
+];
+
+function renderTranslations(){
+ document.getElementById("translationList").innerHTML=translations.map((x,i)=>`
+ <div class="translation"><div class="num">${i+1}</div><div><div class="arabic-small" lang="ar" dir="rtl">${x[0]}</div><button class="btn secondary small" onclick="this.nextElementSibling.classList.toggle('hidden')">Lihat maksud</button><p class="hidden">${x[1]}</p></div></div>`).join("");
+}
+
+function toggleDetail(id){document.getElementById(id).classList.toggle("hidden")}
+function showActivity(id,btn){
+ document.querySelectorAll(".activity").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".activity-tabs button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+function jsonpRequest(params){
+ return new Promise((resolve,reject)=>{
+  if(!SCRIPT_URL.startsWith("https://script.google.com/")){reject(new Error("Sambungan Google Apps Script belum disediakan."));return}
+  const callback="cb_"+Date.now()+"_"+Math.floor(Math.random()*10000);
+  const script=document.createElement("script");
+  const timer=setTimeout(()=>{cleanup();reject(new Error("Sambungan mengambil masa terlalu lama. Sila cuba semula."))},15000);
+  function cleanup(){clearTimeout(timer);delete window[callback];script.remove()}
+  window[callback]=(data)=>{cleanup();if(data&&data.success)resolve(data);else reject(new Error(data?.message||"Permintaan tidak berjaya."))};
+  const query=new URLSearchParams({...params,callback});
+  script.src=SCRIPT_URL+"?"+query.toString();
+  script.onerror=()=>{cleanup();reject(new Error("Tidak dapat menghubungi Google Apps Script."))};
+  document.body.appendChild(script);
+ });
+}
+
+async function registerStudent(){
+ const name=document.getElementById("studentName").value.trim();
+ const klass=document.getElementById("studentClass").value;
+ const msg=document.getElementById("registerMessage");
+ const btn=document.getElementById("registerBtn");
+ if(name.length<2){msg.textContent="Sila masukkan nama penuh yang sah.";return}
+ if(!["2 Bestari","2 Amanah","2 Cekal"].includes(klass)){msg.textContent="Sila pilih kelas.";return}
+ btn.disabled=true;btn.textContent="SEDANG MENDAFTAR...";
+ msg.textContent="Menghantar maklumat pendaftaran...";
+ try{
+  const result=await jsonpRequest({action:"register",name,studentClass:klass});
+  student={name,klass};
+  currentRowId=result.id;
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("registeredBox").classList.remove("hidden");
+  document.getElementById("learningContent").classList.remove("hidden");
+  document.getElementById("welcomeName").textContent=name;
+  document.getElementById("studentIdentity").textContent=name+" • "+klass;
+  document.getElementById("studentDisplay").textContent=name+" • "+klass;
+  document.getElementById("learningContent").scrollIntoView({behavior:"smooth"});
+ }catch(e){msg.textContent=e.message+" Sila cuba semula.";btn.disabled=false;btn.textContent="DAFTAR & MULA BELAJAR"}
+}
+
+function changeStudent(){
+ student=null;currentRowId="";
+ document.getElementById("registeredBox").classList.add("hidden");
+ document.getElementById("registerForm").classList.remove("hidden");
+ document.getElementById("learningContent").classList.add("hidden");
+ document.getElementById("registerBtn").disabled=false;
+ document.getElementById("registerBtn").textContent="DAFTAR & MULA BELAJAR";
+ document.getElementById("registerArea").scrollIntoView({behavior:"smooth"});
+}
+
+const questions=[
+ {q:"Apakah maksud perpaduan menurut Ibn Mas‘ud?",o:["Kesatuan umat Islam yang berpegang teguh kepada ajaran Islam","Hubungan berdasarkan kekayaan","Persaingan antara masyarakat","Kebebasan tanpa panduan"],a:0,e:"Perpaduan merujuk kepada kesatuan umat Islam yang berpegang teguh kepada ajaran Islam."},
+ {q:"Apakah yang dimaksudkan dengan tali Allah dalam pembelajaran ini?",o:["Harta benda","Ajaran Islam","Hubungan kekeluargaan sahaja","Kedudukan masyarakat"],a:1,e:"Berpegang teguh dengan tali Allah bermaksud berpegang kepada agama Islam."},
+ {q:"Mengapakah Rasulullah SAW mengingatkan umat Islam tentang persaudaraan dalam kisah Aus dan Khazraj?",o:["Untuk menggalakkan persaingan","Kerana terdapat cubaan menghidupkan semula permusuhan","Untuk memisahkan kedua-dua kaum","Kerana mereka tidak mengenali Islam"],a:1,e:"Terdapat pihak yang cuba mengapi-apikan semula permusuhan antara kedua-dua kaum."},
+ {q:"Antara berikut, yang manakah amalan memupuk perpaduan melalui hati?",o:["Menunaikan solat berjemaah","Mengucapkan salam","Bersangka baik","Membantu orang yang memerlukan"],a:2,e:"Bersangka baik ialah amalan yang memupuk perpaduan melalui hati."},
+ {q:"Apakah contoh amalan perpaduan melalui lisan?",o:["Bertanya khabar dan bertegur sapa","Membantu mengangkat barang","Solat berjemaah","Menyimpan perasaan marah"],a:0,e:"Bertegur sapa dan bertanya khabar ialah amalan melalui lisan."},
+ {q:"Mengapakah membantu orang yang memerlukan dapat memupuk perpaduan?",o:["Supaya dipuji orang","Untuk meringankan beban mereka","Untuk mendapat kelebihan","Supaya orang lain berasa malu"],a:1,e:"Bantuan dapat meringankan beban orang yang memerlukan."},
+ {q:"Apakah maksud hadis yang mengumpamakan orang beriman seperti satu tubuh?",o:["Setiap orang hidup bersendirian","Orang beriman saling merasai kesusahan dan mengambil berat","Semua orang mempunyai tugas sama","Kesakitan hanya dirasai seorang"],a:1,e:"Hadis tersebut menggambarkan kasih sayang, belas kasihan dan simpati sesama orang beriman."},
+ {q:"Apakah kepentingan perpaduan pada peringkat keluarga?",o:["Mengelakkan hubungan kekeluargaan","Mengeratkan silaturahim dan mengelakkan perselisihan","Mengutamakan kepentingan diri","Mengurangkan kasih sayang"],a:1,e:"Perpaduan keluarga memupuk kasih sayang, hubungan baik dan mengelakkan perselisihan."},
+ {q:"Apakah kesan perpaduan dalam masyarakat dan negara?",o:["Mewujudkan keamanan dan keharmonian","Menggalakkan perselisihan","Melemahkan kerjasama","Memisahkan masyarakat"],a:0,e:"Perpaduan membantu mewujudkan keamanan dan keharmonian dalam negara."},
+ {q:"Dua orang rakan berselisih faham. Apakah tindakan yang paling sesuai dengan pengajaran ayat?",o:["Menyebarkan cerita tentang mereka","Membiarkan pergaduhan berterusan","Mendamaikan mereka dan menggalakkan sikap bersangka baik","Memilih pihak yang lebih rapat"],a:2,e:"Kita hendaklah mengutamakan perpaduan, mengelakkan perselisihan dan mendamaikan saudara."}
+];
+
+function renderQuiz(){
+ const q=questions[quizIndex];
+ document.getElementById("quizProgress").style.width=((quizIndex)/questions.length*100)+"%";
+ document.getElementById("quizCount").textContent=`Soalan ${quizIndex+1} daripada ${questions.length} • Markah: ${quizScore}`;
+ document.getElementById("quizArea").innerHTML=`
+ <div class="question">${quizIndex+1}. ${q.q}</div>
+ <div class="options">${q.o.map((v,i)=>`<button class="option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${v}</button>`).join("")}</div>
+ <div id="quizFeedback"></div><div id="quizNext"></div>`;
+ quizAnswered=false;
+}
+function answerQuiz(choice){
+ if(quizAnswered)return;quizAnswered=true;
+ const q=questions[quizIndex];const correct=choice===q.a;if(correct)quizScore++;
+ document.querySelectorAll("#quizArea .option").forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ document.getElementById("quizFeedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><b>${correct?"Betul!":"Belum tepat."}</b><br>Jawapan: ${q.o[q.a]}<br>${q.e}</div>`;
+ document.getElementById("quizCount").textContent=`Soalan ${quizIndex+1} daripada ${questions.length} • Markah: ${quizScore}`;
+ document.getElementById("quizNext").innerHTML=`<button class="btn primary" onclick="nextQuiz()">${quizIndex===questions.length-1?"LIHAT KEPUTUSAN":"SOALAN SETERUSNYA"}</button>`;
+}
+function nextQuiz(){
+ if(quizIndex<questions.length-1){quizIndex++;renderQuiz()}
+ else{
+  document.getElementById("quizProgress").style.width="100%";
+  document.getElementById("quizArea").innerHTML=`<h3>Kuiz selesai!</h3><p>Markah kamu: <b>${quizScore} / ${questions.length}</b></p><p>${quizScore>=8?"Tahniah! Penguasaan kamu sangat baik.":"Teruskan usaha dan ulang kaji nota sebelum mencuba lagi."}</p><button class="btn primary" onclick="saveQuizScore()">SIMPAN MARKAH</button> <button class="btn secondary" onclick="retryQuiz()">CUBA LAGI</button><div id="saveMessage" class="small"></div>`;
+ }
+}
+async function saveQuizScore(){
+ const msg=document.getElementById("saveMessage");
+ if(!student||!currentRowId){msg.textContent="Rekod pendaftaran tidak ditemui.";return}
+ msg.textContent="Sedang menyimpan markah...";
+ try{await jsonpRequest({action:"score",id:currentRowId,score:quizScore+"/"+questions.length});msg.textContent="Markah berjaya disimpan."; }
+ catch(e){msg.textContent=e.message}
+}
+function retryQuiz(){quizIndex=0;quizScore=0;renderQuiz()}
+
+const pairs=[
+ ["Hati","Ikhlas dan bersangka baik"],
+ ["Lisan","Mengucapkan salam dan bertegur sapa"],
+ ["Perbuatan","Membantu orang memerlukan dan solat berjemaah"],
+ ["Aus dan Khazraj","Dua kaum yang bermusuhan sebelum disatukan melalui Islam"],
+ ["Masyarakat dan negara","Kerjasama, saling membantu, keamanan dan keharmonian"]
+];
+function buildMatching(){
+ document.getElementById("matchingResult").innerHTML="";
+ document.getElementById("matchingRetry").classList.add("hidden");
+ const choices=pairs.map(x=>x[1]);
+ document.getElementById("matchingArea").innerHTML=pairs.map((p,i)=>`<div class="field"><label>${i+1}. ${p[0]}</label><select id="pair${i}"><option value="">Pilih padanan</option>${choices.map((c,j)=>`<option value="${j}">${c}</option>`).join("")}</select></div>`).join("");
+}
+function checkMatching(){
+ let score=0;let result=[];
+ pairs.forEach((p,i)=>{const v=document.getElementById("pair"+i).value;const ok=Number(v)===i;if(ok)score++;result.push(`<p>${p[0]}: ${ok?"Betul":"Jawapan: "+p[1]}</p>`)});
+ document.getElementById("matchingResult").innerHTML=`<div class="feedback ${score===5?"good":"bad"}"><b>Markah: ${score}/5</b>${result.join("")}</div>`;
+ document.getElementById("matchingRetry").classList.remove("hidden");
+}
+
+const tfQuestions=[
+ ["Surah Ali ‘Imran ayat 103 mengingatkan umat Islam supaya tidak bercerai-berai.",true,"Ayat tersebut menyeru umat Islam berpegang teguh dengan tali Allah dan tidak bercerai-berai."],
+ ["Bersangka buruk terhadap orang lain ialah cara memupuk perpaduan melalui hati.",false,"Cara melalui hati termasuk ikhlas dan bersangka baik."],
+ ["Mengucapkan salam merupakan amalan melalui lisan.",true,"Mengucapkan salam dan bertegur sapa ialah amalan melalui lisan."],
+ ["Solat berjemaah merupakan salah satu cara memupuk perpaduan.",true,"Solat berjemaah ialah salah satu amalan melalui perbuatan."],
+ ["Perpaduan masyarakat dan negara boleh membantu mewujudkan keharmonian.",true,"Perpaduan memupuk kerjasama, saling membantu dan keharmonian."]
+];
+function buildTF(){tfIndex=0;tfScore=0;renderTF();document.getElementById("tfRetry").classList.add("hidden");document.getElementById("tfResult").innerHTML=""}
+function renderTF(){
+ const q=tfQuestions[tfIndex];
+ document.getElementById("tfArea").innerHTML=`<p class="small muted">Pernyataan ${tfIndex+1} daripada ${tfQuestions.length} • Markah: ${tfScore}</p><div class="question">${q[0]}</div><div class="options"><button class="option" onclick="answerTF(true)">BETUL</button><button class="option" onclick="answerTF(false)">SALAH</button></div><div id="tfFeedback"></div>`;
+}
+function answerTF(value){
+ const q=tfQuestions[tfIndex];const ok=value===q[1];if(ok)tfScore++;
+ document.querySelectorAll("#tfArea .option").forEach(b=>b.disabled=true);
+ document.getElementById("tfFeedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Betul!":"Belum tepat."} ${q[2]}</div><button class="btn primary" onclick="nextTF()">${tfIndex===tfQuestions.length-1?"KEPUTUSAN":"SETERUSNYA"}</button>`;
+}
+function nextTF(){
+ tfIndex++;
+ if(tfIndex<tfQuestions.length)renderTF();
+ else{
+  document.getElementById("tfArea").innerHTML="";
+  document.getElementById("tfResult").innerHTML=`<div class="feedback good"><b>Markah akhir: ${tfScore}/${tfQuestions.length}</b></div>`;
+  document.getElementById("tfRetry").classList.remove("hidden");
+ }
+}
+
+function showKbatAnswer(){
+ const answer=document.getElementById("kbatAnswer").value.trim();
+ if(answer.length<5){document.getElementById("kbatFeedback").innerHTML='<div class="feedback bad">Sila tulis jawapan terlebih dahulu.</div>';return}
+ document.getElementById("kbatFeedback").innerHTML=`<div class="feedback good"><b>Cadangan jawapan:</b><p>Saya akan menasihati kedua-dua rakan supaya bertenang, mendamaikan mereka, mendengar penjelasan dengan adil dan menggalakkan mereka saling memaafkan. Saya juga akan mengamalkan sikap bersangka baik serta mengelakkan perkara yang boleh menyebabkan perpecahan.</p><p>Jawapan ini berdasarkan pengajaran ayat tentang mengutamakan perpaduan, persaudaraan dan mendamaikan saudara.</p></div>`;
+}
+
+const flashcards=[
+ ["Apakah maksud perpaduan menurut Ibn Mas‘ud?","Kesatuan umat Islam yang berpegang teguh kepada ajaran Islam."],
+ ["Apakah maksud HATI dalam cara memupuk perpaduan?","Ikhlas dan bersangka baik."],
+ ["Apakah contoh amalan melalui LISAN?","Mengucapkan salam dan bertegur sapa."],
+ ["Apakah contoh amalan melalui PERBUATAN?","Membantu mereka yang memerlukan dan menunaikan solat berjemaah."],
+ ["Apakah sebab penting ayat ini mengingatkan tentang perpaduan?","Kisah permusuhan Aus dan Khazraj serta peringatan supaya menjaga persaudaraan."],
+ ["Nyatakan satu pengajaran ayat.","Mengutamakan perpaduan dan semangat persaudaraan dalam kehidupan."]
+];
+function renderFlash(){
+ document.getElementById("flashFront").textContent=flashcards[flashIndex][0];
+ document.getElementById("flashBack").textContent=flashcards[flashIndex][1];
+ document.getElementById("flashBack").classList.add("hidden");
+ document.getElementById("flashCount").textContent=`${flashIndex+1} / ${flashcards.length}`;
+}
+function flipFlash(){document.getElementById("flashBack").classList.toggle("hidden")}
+function moveFlash(step){flashIndex=(flashIndex+step+flashcards.length)%flashcards.length;renderFlash()}
+
+document.querySelectorAll("#mainNav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const target=btn.dataset.target;
+  if(["bacaan","terjemahan","asbab","maksud","cara","hukum","pengajaran","aktiviti"].includes(target)&&!student){
+   document.getElementById("registerArea").scrollIntoView({behavior:"smooth"});
+   return;
+  }
+  document.getElementById(target).scrollIntoView({behavior:"smooth"});
+  document.querySelectorAll("#mainNav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+ });
+});
+
+renderTranslations();
+renderQuiz();
+buildMatching();
+buildTF();
+renderFlash();
+</script>
+</body>
+</html>
